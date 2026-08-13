@@ -1,0 +1,187 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle, #202020, #050505);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+.web {
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  position: relative;
+
+  background:
+    repeating-radial-gradient(
+      circle,
+      transparent 0px,
+      transparent 38px,
+      rgba(255,255,255,0.18) 40px,
+      transparent 42px
+    );
+
+  box-shadow:
+    0 0 20px rgba(255,255,255,0.15),
+    0 0 60px rgba(255,255,255,0.08);
+}
+
+.web::before,
+.web::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.web::before {
+  background:
+    linear-gradient(0deg, transparent 49.5%, rgba(255,255,255,.2) 50%, transparent 50.5%),
+    linear-gradient(45deg, transparent 49.5%, rgba(255,255,255,.2) 50%, transparent 50.5%),
+    linear-gradient(90deg, transparent 49.5%, rgba(255,255,255,.2) 50%, transparent 50.5%),
+    linear-gradient(135deg, transparent 49.5%, rgba(255,255,255,.2) 50%, transparent 50.5%);
+}
+
+.clock {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  border: 5px solid white;
+  border-radius: 50%;
+
+  background: rgba(0,0,0,.75);
+
+  box-shadow:
+    0 0 20px white,
+    inset 0 0 25px rgba(255,255,255,.2);
+}
+
+.number {
+  position: absolute;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.n12 {
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.n3 {
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.n6 {
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.n9 {
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: bottom center;
+  border-radius: 10px;
+  transform: rotate(0deg);
+}
+
+.hour {
+  width: 7px;
+  height: 65px;
+  background: white;
+}
+
+.minute {
+  width: 5px;
+  height: 90px;
+  background: #ddd;
+}
+
+.second {
+  width: 2px;
+  height: 105px;
+  background: red;
+}
+
+.center {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: red;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.spider {
+  position: absolute;
+  font-size: 42px;
+  animation: spiderMove 8s linear infinite;
+  filter: drop-shadow(0 0 8px black);
+}
+
+@keyframes spiderMove {
+
+  0% {
+    left: 5%;
+    top: 5%;
+    transform: rotate(0deg);
+  }
+
+  25% {
+    left: 82%;
+    top: 15%;
+    transform: rotate(90deg);
+  }
+
+  50% {
+    left: 78%;
+    top: 78%;
+    transform: rotate(180deg);
+  }
+
+  75% {
+    left: 10%;
+    top: 75%;
+    transform: rotate(270deg);
+  }
+
+  100% {
+    left: 5%;
+    top: 5%;
+    transform: rotate(360deg);
+  }
+}
+
+.digital {
+  position: absolute;
+  bottom: 30px;
+  color: white;
+  font-size: 25px;
+  letter-spacing: 4px;
+  text-shadow: 0 0 10px white;
+}
